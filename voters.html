@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voters List</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<h1>Voters</h1>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Roll No</th>
+        <th>Voted?</th>
+    </tr>
+
+    {% for v in voters %}
+    <tr>
+        <td>{{ v.voter_id }}</td>
+        <td>{{ v.name }}</td>
+        <td>{{ v.department }}</td>
+        <td>{{ v.rollno }}</td>
+        <td>{{ v.voted }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

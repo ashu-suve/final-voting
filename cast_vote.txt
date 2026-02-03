@@ -1,0 +1,28 @@
+def cast_vote(request, cid, voter_roll):
+    try:
+        voter = Voter.objects.get(rollno=voter_roll.upper())
+    except Voter.DoesNotExist:
+        return render(request, "error.html", {
+            "message": "Voter not registered."
+        })
+
+    if voter.voted:
+        return render(request, "error.html", {
+            "message": "You already voted."
+        })
+
+    candidate = Candidate.objects.get(cid=cid)
+
+    # check same department
+    if voter.dept != candidate.dept:
+        return render(request, "error.html", {
+            "message": "You cannot vote for another department."
+        })
+
+    candidate.votes += 1
+    candidate.save()
+
+    voter.voted = True
+    voter.save()
+
+    return redirect("results")

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+  <h5>Enter your roll number to vote</h5>
+  <form action="{% url 'vote_page' %}" method="get" class="d-flex">
+    <input class="form-control me-2" name="voter" placeholder="23IT001" required>
+    <button class="btn btn-warning">Proceed</button>
+  </form>
+</div>
+{% endblock %}
